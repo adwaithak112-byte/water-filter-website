@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="info-section admin-section">
+    <div class="section-container">
+        <div class="admin-header">
+            <div>
+                <span class="eyebrow">Admin portal</span>
+                <h2>Dashboard</h2>
+            </div>
+
+            <form class="admin-logout-form" action="{{ url_for('admin_logout') }}" method="POST">
+                <button type="submit">Sign Out</button>
+            </form>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="flash-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="admin-stat-grid">
+            <a class="admin-stat-card" href="{{ url_for('admin_orders') }}">
+                <span>Orders</span>
+                <strong>{{ stats['order_count'] }}</strong>
+            </a>
+            <a class="admin-stat-card" href="{{ url_for('admin_messages') }}">
+                <span>Messages</span>
+                <strong>{{ stats['message_count'] }}</strong>
+            </a>
+            <div class="admin-stat-card">
+                <span>Products</span>
+                <strong>{{ stats['product_count'] }}</strong>
+            </div>
+        </div>
+
+        <div class="admin-actions">
+            <a class="btn btn-primary-custom" href="{{ url_for('admin_orders') }}">View Orders</a>
+            <a class="btn btn-secondary-custom" href="{{ url_for('admin_messages') }}">View Messages</a>
+        </div>
+
+        <div class="admin-panel">
+            <div class="section-heading admin-panel-heading">
+                <h2>Recent Orders</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Name</th>
+                        <th>Total Price</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td>{{ order['id'] }}</td>
+                        <td>{{ order['product_name'] }}</td>
+                        <td>{{ order['customer_name'] }}</td>
+                        <td>₹{{ "{:,.2f}".format(order['total_price']) }}</td>
+                        <td>
+                            {% if order['payment_method'] == 'online' %}
+                                <span class="payment-badge payment-badge-online">💳 Online (UPI)</span>
+                            {% elif order['payment_method'] == 'cod' %}
+                                <span class="payment-badge payment-badge-cod">🚚 COD</span>
+                            {% else %}
+                                <span class="payment-badge">{{ order.get('payment_method', 'N/A') }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if order['status'] == 'approved' %}
+                                <span class="status-badge status-approved">✅ Approved</span>
+                            {% else %}
+                                <span class="status-badge status-pending">⏳ Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if order['status'] != 'approved' %}
+                            <form action="{{ url_for('admin_order_approve', order_id=order['id']) }}" method="POST" style="display:inline;">
+                                <input type="hidden" name="next" value="{{ request.path }}">
+                                <button type="submit" class="btn btn-primary-custom" style="padding: 5px 10px; font-size: 0.8rem;">Approve</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">No orders yet.</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="section-heading admin-panel-heading">
+                <h2>Recent Messages</h2>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Message</th>
+                    </tr>
+
+                    {% for msg in recent_messages %}
+                    <tr>
+                        <td>{{ msg['id'] }}</td>
+                        <td>{{ msg['name'] }}</td>
+                        <td>{{ msg['phone'] }}</td>
+                        <td>{{ msg['message'] }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No messages yet.</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact - G2 Aqua Water Treatment{% endblock %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Get in touch</span>
+            <h2>Contact G2 Aqua Water Treatment</h2>
+            <p>Call, WhatsApp, email or send a message for product help, booking support or service requests.</p>
+        </div>
+
+        <div class="contact-box">
+            <div class="contact-details">
+                <span class="eyebrow">Store details</span>
+                <h3>G2 Aqua Water Treatment</h3>
+
+                <div class="contact-list">
+                    <a class="contact-item" href="tel:+919048078401">
+                        <strong>Phone Number</strong>
+                        <span>9048078401</span>
+                    </a>
+
+                    <a class="contact-item" href="mailto:g2aquawhaterfilter@gmail.com">
+                        <strong>Email</strong>
+                        <span>g2aquawhaterfilter@gmail.com</span>
+                    </a>
+
+                    <a class="contact-item" href="https://wa.me/919048078401" target="_blank" rel="noopener">
+                        <strong>WhatsApp</strong>
+                        <span>9048078401</span>
+                    </a>
+
+                    <a class="contact-item" href="https://share.google/sk8XsvPaHc87qMAPX" target="_blank" rel="noopener">
+                        <strong>Address</strong>
+                        <span>View location on Google Map</span>
+                    </a>
+                </div>
+
+                <div class="contact-actions">
+                    <a href="tel:+919048078401" class="btn btn-primary-custom">Call Now</a>
+                    <a href="https://wa.me/919048078401" class="btn btn-secondary-custom" target="_blank" rel="noopener">WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="contact-form-card">
+                <h3>Contact Form</h3>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <p class="flash-message">{{ message }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="/contact">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+
+                    <label>Email</label>
+                    <input type="email" name="email" required>
+
+                    <label>Phone</label>
+                    <input type="text" name="phone">
+
+                    <label>Message</label>
+                    <textarea name="message" rows="5" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-map">
+                <div class="map-header">
+                    <div>
+                        <span class="eyebrow">Find us</span>
+                        <h3>Google Map</h3>
+                    </div>
+                    <a href="https://share.google/sk8XsvPaHc87qMAPX" class="btn btn-secondary-custom" target="_blank" rel="noopener">Open Map</a>
+                </div>
+                <iframe
+                    class="map-frame"
+                    title="G2 Aqua Water Treatment location on Google Map"
+                    src="https://www.google.com/maps?q=G2%20Aqua%20Water%20Treatment&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

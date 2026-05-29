@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<section class="products-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Product catalog</span>
+            <h2>Water Purifiers and Filtration Solutions</h2>
+            <p>Compare reliable systems for home, office and business use.</p>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <a href="/product/{{ product['id'] }}" class="product-link">
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+                    <div class="product-card-body">
+                        <h3>{{ product['name'] }}</h3>
+                        <h4 class="product-price">{{ product['price'] }}</h4>
+                        <p>{{ product['short_description'] }}</p>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

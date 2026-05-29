@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Orders{% endblock %}
+
+{% block content %}
+<section class="info-section">
+    <div class="section-container">
+        <div class="admin-header">
+            <div>
+                <span class="eyebrow">Admin portal</span>
+                <h2>Customer Orders</h2>
+            </div>
+
+            <form class="admin-logout-form" action="{{ url_for('admin_logout') }}" method="POST">
+                <a class="btn btn-secondary-custom" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                <button type="submit">Sign Out</button>
+            </form>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Address</th>
+                    <th>Quantity</th>
+                    <th>Total Price</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order['id'] }}</td>
+                    <td>{{ order['product_name'] }}</td>
+                    <td>{{ order['customer_name'] }}</td>
+                    <td>{{ order['customer_phone'] }}</td>
+                    <td>{{ order['customer_email'] }}</td>
+                    <td>{{ order['address'] }}</td>
+                    <td>{{ order['quantity'] }}</td>
+                    <td>₹{{ "{:,.2f}".format(order['total_price']) }}</td>
+                    <td>
+                        {% if order['payment_method'] == 'online' %}
+                            <span class="payment-badge payment-badge-online">💳 Online (UPI)</span>
+                        {% elif order['payment_method'] == 'cod' %}
+                            <span class="payment-badge payment-badge-cod">🚚 Cash on Delivery</span>
+                        {% else %}
+                            <span class="payment-badge">{{ payment_methods.get(order['payment_method'], order['payment_method']) }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if order['status'] == 'approved' %}
+                            <span class="status-badge status-approved">✅ Approved</span>
+                        {% else %}
+                            <span class="status-badge status-pending">⏳ Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ order['notes'] }}</td>
+                    <td>
+                        {% if order['status'] != 'approved' %}
+                        <form action="{{ url_for('admin_order_approve', order_id=order['id']) }}" method="POST" style="display:inline;">
+                            <input type="hidden" name="next" value="{{ request.path }}">
+                            <button type="submit" class="btn btn-primary-custom" style="padding: 5px 10px; font-size: 0.8rem;">Approve</button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="12">No orders yet.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

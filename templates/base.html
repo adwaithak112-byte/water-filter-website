@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}G2 Aqua Water Treatment{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a href="/" class="brand" aria-label="G2 Aqua Water Treatment home">
+                <span class="brand-mark">G2</span>
+                <span>
+                    <strong>G2 Aqua</strong>
+                    <small>Water Treatment</small>
+                </span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+                <a href="/" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+                <a href="/about" class="{% if request.path == '/about' %}active{% endif %}">About</a>
+                <a href="/products" class="{% if request.path.startswith('/products') or request.path.startswith('/product') %}active{% endif %}">Products</a>
+                <a href="/services" class="{% if request.path == '/services' %}active{% endif %}">Services</a>
+                <a href="/technologies" class="{% if request.path == '/technologies' %}active{% endif %}">Technologies</a>
+                <a href="/info" class="{% if request.path == '/info' %}active{% endif %}">Store Info</a>
+                <a href="/contact" class="nav-cta {% if request.path == '/contact' %}active{% endif %}">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 G2 Aqua Water Treatment</p>
+            <p>Water purifiers, filters, service and support</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product['name'] }}{% endblock %}
+
+{% block content %}
+
+<section class="product-detail-section">
+    <div class="section-container">
+        <div class="product-detail-grid">
+
+            <div class="product-detail-image">
+                <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+            </div>
+
+            <div class="product-detail-info">
+                <span class="eyebrow">Product details</span>
+                <h1>{{ product['name'] }}</h1>
+                <h2 class="product-price">{{ product['price'] }}</h2>
+                <p>{{ product['full_description'] }}</p>
+
+                <div class="detail-box">
+                    <h3>Features</h3>
+                    <p style="white-space: pre-line;">{{ product['features'] }}</p>
+                </div>
+
+                <div class="detail-box">
+                    <h3>Warranty / Service</h3>
+                    <p style="white-space: pre-line;">{{ product['warranty'] }}</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="order-section">
+    <div class="section-container">
+        <div class="order-box">
+            <h2>Book / Order This Product</h2>
+            <p class="form-intro">Share your details and we will contact you about availability, installation and service support.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="flash-message">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+                <div class="checkout-step">
+                    <span class="checkout-step-number">1</span>
+                    <h3>Customer Details</h3>
+                </div>
+
+                <label>Full Name</label>
+                <input type="text" name="customer_name" required>
+
+                <label>Phone Number</label>
+                <input type="text" name="customer_phone" required>
+
+                <label>Email</label>
+                <input type="email" name="customer_email" required>
+
+                <label>Address</label>
+                <textarea name="address" rows="4" required></textarea>
+
+                <label>Quantity</label>
+                <input type="number" name="quantity" min="1" value="1" required>
+
+                <fieldset class="payment-options">
+                    <legend>
+                        <span class="checkout-step-number">2</span>
+                        Payment Method
+                    </legend>
+
+                    <div class="payment-option-grid">
+                        <label class="payment-option" id="cod-option">
+                            <input type="radio" name="payment_method" value="cod" id="payment-cod" required>
+                            <span>
+                                <strong>🚚 Cash on Delivery (COD)</strong>
+                                <small>Pay when your product arrives</small>
+                            </span>
+                        </label>
+
+                        <label class="payment-option" id="online-option">
+                            <input type="radio" name="payment_method" value="online" id="payment-online" required>
+                            <span>
+                                <strong>📱 Online Payment (UPI)</strong>
+                                <small>Pay now via UPI / Google Pay / PhonePe</small>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <!-- UPI QR Popup (shown when online payment is selected) -->
+                <div id="upi-payment-panel" style="display:none;" class="upi-payment-panel">
+                    <div class="upi-panel-inner">
+                        <div class="upi-panel-header">
+                            <span class="upi-panel-icon">💳</span>
+                            <h3>Complete Your Payment</h3>
+                            <p>Scan the QR code or use the UPI ID below to pay</p>
+                        </div>
+                        <div class="upi-qr-wrap">
+                            <img src="{{ url_for('static', filename='images/upi_qr.png') }}" alt="UPI QR Code - Scan to Pay" class="upi-qr-img">
+                        </div>
+                        <div class="upi-id-box">
+                            <span class="upi-id-label">UPI ID</span>
+                            <div class="upi-id-row">
+                                <span class="upi-id-value" id="upi-id-text">rinujohnbaby90480@oksbi</span>
+                                <button type="button" class="upi-copy-btn" onclick="copyUpiId()" title="Copy UPI ID">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/></svg>
+                                    <span id="copy-label">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="upi-note">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+                            After payment, note your transaction ID and mention it in <strong>Additional Notes</strong> below.
+                        </div>
+                    </div>
+                </div>
+
+                <label>Additional Notes</label>
+                <textarea name="notes" rows="4" placeholder="(For online payments: please mention your UPI transaction ID here)"></textarea>
+
+                <button type="submit">Place Booking Request</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- UPI Copy Script -->
+<script>
+    // Show/hide UPI payment panel based on selection
+    const onlineRadio = document.getElementById('payment-online');
+    const codRadio = document.getElementById('payment-cod');
+    const upiPanel = document.getElementById('upi-payment-panel');
+
+    function updatePaymentPanel() {
+        if (onlineRadio.checked) {
+            upiPanel.style.display = 'block';
+            upiPanel.style.animation = 'fadeInUp 0.4s ease';
+        } else {
+            upiPanel.style.display = 'none';
+        }
+    }
+
+    onlineRadio.addEventListener('change', updatePaymentPanel);
+    codRadio.addEventListener('change', updatePaymentPanel);
+
+    function copyUpiId() {
+        const upiId = document.getElementById('upi-id-text').textContent;
+        navigator.clipboard.writeText(upiId).then(() => {
+            const label = document.getElementById('copy-label');
+            label.textContent = 'Copied!';
+            setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+        });
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}Technologies{% endblock %}
+
+{% block content %}
+<section class="info-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Purification methods</span>
+            <h2>Technologies</h2>
+            <p>Understand the filtration layers commonly used in modern purifier systems.</p>
+        </div>
+
+        <div class="tech-button-grid" aria-label="Technology topic links">
+            <a href="#how-water-filters-work" class="tech-button-card">
+                <span>01</span>
+                <strong>How Water Filters Work</strong>
+                <small>Step-by-step purifier flow</small>
+            </a>
+
+            <a href="#replace-filter" class="tech-button-card">
+                <span>02</span>
+                <strong>When to Replace a Filter</strong>
+                <small>Service signs and timing</small>
+            </a>
+
+            <a href="#ro-vs-uv" class="tech-button-card">
+                <span>03</span>
+                <strong>RO vs UV Filters</strong>
+                <small>Choose the right technology</small>
+            </a>
+
+            <a href="#ro" class="tech-button-card">
+                <span>04</span>
+                <strong>RO</strong>
+                <small>For dissolved salts and high TDS</small>
+            </a>
+
+            <a href="#uv" class="tech-button-card">
+                <span>05</span>
+                <strong>UV</strong>
+                <small>For bacteria and microorganisms</small>
+            </a>
+
+            <a href="#uf" class="tech-button-card">
+                <span>06</span>
+                <strong>UF</strong>
+                <small>For fine particles and bacteria</small>
+            </a>
+
+            <a href="#copper" class="tech-button-card">
+                <span>07</span>
+                <strong>Copper Cartridge</strong>
+                <small>Additional taste and mineral layer</small>
+            </a>
+
+            <a href="#multi-stage" class="tech-button-card">
+                <span>08</span>
+                <strong>Multi-Stage Purification</strong>
+                <small>Combined protection layers</small>
+            </a>
+        </div>
+
+        <div class="tech-detail-grid">
+            <article class="tech-detail-card wide-card" id="how-water-filters-work">
+                <span class="eyebrow">Basics</span>
+                <h3>How Water Filters Work</h3>
+                <p>
+                    A water purifier passes water through different layers. Each layer handles a specific problem,
+                    such as dust, chlorine smell, dissolved salts, microbes, or fine particles.
+                </p>
+                <ul>
+                    <li>Sediment filter removes sand, rust and visible particles.</li>
+                    <li>Carbon filter improves taste and reduces odor, chlorine and organic impurities.</li>
+                    <li>RO membrane reduces dissolved salts, heavy metals and high TDS.</li>
+                    <li>UV chamber helps deactivate bacteria, viruses and microorganisms.</li>
+                    <li>UF membrane removes fine suspended particles and bacteria without electricity.</li>
+                </ul>
+            </article>
+
+            <article class="tech-detail-card" id="replace-filter">
+                <span class="eyebrow">Maintenance</span>
+                <h3>When to Replace a Filter</h3>
+                <p>
+                    Filter life depends on water quality and daily usage. Replace filters when performance drops
+                    or during scheduled service intervals.
+                </p>
+                <ul>
+                    <li>Water flow becomes slow.</li>
+                    <li>Taste, smell or color changes.</li>
+                    <li>TDS readings change unexpectedly.</li>
+                    <li>Purifier makes unusual noise or service alerts appear.</li>
+                    <li>It has been 6 to 12 months since the last filter service.</li>
+                </ul>
+            </article>
+
+            <article class="tech-detail-card" id="ro-vs-uv">
+                <span class="eyebrow">Comparison</span>
+                <h3>RO vs UV Filters</h3>
+                <p>
+                    RO and UV solve different water problems. RO is useful for high TDS and dissolved impurities,
+                    while UV is useful for microbial safety in clearer water.
+                </p>
+                <div class="comparison-list">
+                    <p><strong>RO:</strong> Reduces dissolved salts, heavy metals and high TDS.</p>
+                    <p><strong>UV:</strong> Deactivates microorganisms but does not reduce TDS.</p>
+                    <p><strong>Best Choice:</strong> RO + UV is preferred when water has both high TDS and microbial risk.</p>
+                </div>
+            </article>
+
+            <article class="tech-detail-card" id="ro">
+                <span class="eyebrow">Technology</span>
+                <h3>RO</h3>
+                <p>
+                    Reverse Osmosis pushes water through a fine membrane to reduce dissolved salts,
+                    heavy metals, pesticides and high TDS. It is useful for borewell and hard water.
+                </p>
+            </article>
+
+            <article class="tech-detail-card" id="uv">
+                <span class="eyebrow">Technology</span>
+                <h3>UV</h3>
+                <p>
+                    Ultraviolet purification uses UV light to deactivate bacteria, viruses and other
+                    microorganisms. It works well when water is visually clear and has low suspended particles.
+                </p>
+            </article>
+
+            <article class="tech-detail-card" id="uf">
+                <span class="eyebrow">Technology</span>
+                <h3>UF</h3>
+                <p>
+                    Ultrafiltration removes fine particles, cysts and bacteria through a membrane.
+                    It can work without electricity and is often combined with RO or UV systems.
+                </p>
+            </article>
+
+            <article class="tech-detail-card" id="copper">
+                <span class="eyebrow">Cartridge</span>
+                <h3>Copper Cartridge</h3>
+                <p>
+                    A copper cartridge adds an additional finishing layer that can improve taste and
+                    support copper-infused water output, depending on the purifier model.
+                </p>
+            </article>
+
+            <article class="tech-detail-card wide-card" id="multi-stage">
+                <span class="eyebrow">Combined system</span>
+                <h3>Multi-Stage Purification</h3>
+                <p>
+                    Multi-stage purification combines sediment, carbon, RO, UV, UF, mineral and copper stages
+                    so each layer handles a different impurity. This gives better overall protection than relying
+                    on a single technology.
+                </p>
+                <div class="service-actions">
+                    <a href="/products" class="btn btn-primary-custom">View Products</a>
+                    <a href="/contact" class="btn btn-secondary-custom">Ask for Guidance</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - G2 Aqua Water Treatment{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-overlay">
+        <div class="section-container hero-layout hero-layout-clean">
+            <div class="hero-content">
+                <span class="eyebrow">Sales, service and maintenance</span>
+                <h1>Pure water systems backed by dependable local support.</h1>
+                <p>
+                    High-quality water purifiers, filtration systems, spare parts, repair support,
+                    annual maintenance and internal component replacement for homes, offices and businesses.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/products" class="btn btn-primary-custom">Explore Products</a>
+                    <a href="/contact" class="btn btn-secondary-custom">Book Service</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">What we handle</span>
+            <h2>Complete Water Purifier Care</h2>
+            <p>From choosing a purifier to keeping it running cleanly, every service is organized around reliable water at home and work.</p>
+        </div>
+
+        <div class="service-grid">
+            <a href="/services#repair" class="service-card service-link">
+                <span class="service-icon">01</span>
+                <h3>Repair Service</h3>
+                <p>Quick support for purifier leakage, low flow, taste changes and performance issues.</p>
+            </a>
+
+            <a href="/services#annual" class="service-card service-link">
+                <span class="service-icon">02</span>
+                <h3>Annual Maintenance</h3>
+                <p>Planned checkups, cleaning and servicing to improve purifier life and consistency.</p>
+            </a>
+
+            <a href="/services#components" class="service-card service-link">
+                <span class="service-icon">03</span>
+                <h3>Internal Components</h3>
+                <p>Replacement support for filters, membranes, pumps, cartridges and internal parts.</p>
+            </a>
+
+            <a href="/services#installation" class="service-card service-link">
+                <span class="service-icon">04</span>
+                <h3>Installation Support</h3>
+                <p>Setup guidance and installation support for new water purifier systems.</p>
+            </a>
+
+            <a href="/services#support" class="service-card service-link">
+                <span class="service-icon">05</span>
+                <h3>Customer Support</h3>
+                <p>Help with service requests, product information and technical assistance.</p>
+            </a>
+
+            <a href="/contact" class="service-card service-link highlight-card">
+                <span class="service-icon">06</span>
+                <h3>Request Service</h3>
+                <p>Book a visit, ask for product support or get help selecting the right system.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="guide-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Water purifier guide</span>
+            <h2>Simple Topics Every Customer Should Know</h2>
+            <p>Learn the basics before choosing, servicing, or upgrading your water purifier.</p>
+        </div>
+
+        <div class="guide-grid">
+            <a href="/technologies#how-water-filters-work" class="guide-card">
+                <span class="guide-number">01</span>
+                <h3>How Water Filters Work</h3>
+                <p>See how sediment, carbon, RO, UV and UF stages work together to improve drinking water quality.</p>
+                <span class="guide-link">Read Details</span>
+            </a>
+
+            <a href="/technologies#replace-filter" class="guide-card">
+                <span class="guide-number">02</span>
+                <h3>When to Replace a Filter</h3>
+                <p>Understand low-flow, taste change, odor, service-date and TDS signs that indicate filter replacement.</p>
+                <span class="guide-link">Check Signs</span>
+            </a>
+
+            <a href="/technologies#ro-vs-uv" class="guide-card">
+                <span class="guide-number">03</span>
+                <h3>RO vs UV Filters</h3>
+                <p>Compare what RO and UV do, when each is useful, and why many purifiers combine both systems.</p>
+                <span class="guide-link">Compare Now</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Featured range</span>
+            <h2>Popular Purification Systems</h2>
+            <p>Explore reliable products built for daily clean-water needs.</p>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+            <a href="/product/{{ product['id'] }}" class="product-link">
+                <div class="product-card">
+                    <img src="{{ url_for('static', filename='images/' + product['image']) }}" alt="{{ product['name'] }}">
+                    <div class="product-card-body">
+                        <h3>{{ product['name'] }}</h3>
+                        <h4 class="product-price">{{ product['price'] }}</h4>
+                        <p>{{ product['short_description'] }}</p>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="center-btn">
+            <a href="/products" class="btn btn-primary-custom">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<section class="why-choose-us">
+    <div class="section-container">
+        <div class="section-heading">
+            <span class="eyebrow">Why customers choose us</span>
+            <h2>Professional Support, Practical Solutions</h2>
+        </div>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <h3>Quality Products</h3>
+                <p>Reliable purification and filtration products for different water needs.</p>
+            </div>
+            <div class="why-card">
+                <h3>Trusted Service</h3>
+                <p>Repair, maintenance and replacement support from one dependable place.</p>
+            </div>
+            <div class="why-card">
+                <h3>Clear Guidance</h3>
+                <p>Helpful product recommendations based on usage, budget and service needs.</p>
+            </div>
+            <div class="why-card">
+                <h3>Easy Booking</h3>
+                <p>Simple contact and booking forms for product orders and service requests.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
